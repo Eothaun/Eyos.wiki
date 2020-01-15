@@ -12,7 +12,8 @@
 | BUILD_CXX_20            | OFF     | Compiles with C++ 20                                         |
 | GIT_SUBMODULE           | ON      | Check submodules during build                                |
 | USE_VLD                 | OFF     | Makes use of VLD on windows. Nothing happens on linux        |
-
+| GAINPUT_SAMPLES         | OFF     | Build Samples for Gainput                                    |
+| GAINPUT_TESTS           | OFF     | Build Tests for Gainput                                      |
 
 
 ## cmake Variables (global)
