@@ -1,5 +1,5 @@
 # Design rationale
-Our ECS is designed to be simply and fast. For our game we have a use case where we have a lot of entities, but those entities are relatively the same.
+Our ECS is designed to be simple and fast. For our game we have a use case where we have a lot of entities, but those entities are relatively the same.
 
 # Usage
 The API of the Ecs is relatively simple.
