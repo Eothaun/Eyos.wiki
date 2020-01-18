@@ -14,6 +14,8 @@
 | USE_VLD                 | OFF     | Makes use of VLD on windows. Nothing happens on linux        |
 | GAINPUT_SAMPLES         | OFF     | Build Samples for Gainput                                    |
 | GAINPUT_TESTS           | OFF     | Build Tests for Gainput                                      |
+| BUILD_ASSETS            | ON     | Compile meshes and shaders to BGFX binary format              |
+
 
 
 ## cmake Variables (global)
