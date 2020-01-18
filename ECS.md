@@ -22,14 +22,16 @@ template<Ts..>
 bool Ecs::Has(EntityId id); //<-- Public API not exposed yet
 // Get component
 template<T>
-T& Get(EntityId id);
+T& Ecs::Get(EntityId id);
 // Get a list of entities with the all specified components
 template<Ts...>
-vector<EntityId> QueryEntities();
+vector<EntityId> Ecs::QueryEntities();
 ```
 
 ## Example Code:
 ```cpp
+using namespace eyos;
+
 using EyosEcs = Ecs<Transform, Model3D, InstancedModel, ecs_builtins::EcsTrackable>;
 
 void Test() {
@@ -65,10 +67,10 @@ This has as a consequence that any entity at the end of the `entityArray` can be
 
 ## `EcsTrackable`
 In the case that the ability to reference an entity is required, a solution exists: `ecs_builtins::EcsTrackable`.
-By `Assign`ing this component to an entity. A sparseToDense entry will be kept in memory so in the case that the Entity will be swapped away from it's original position, the new position can be used.
+By `Assign`ing this component to an entity. A sparseToDense entry will be kept in memory so in the case that the Entity will be swapped away from it's original index, the new index can be used.
 This is often necessary for gameplay. 
 
-For instance, when selecting a unit, it's required that we keep track of the same entity. So, at runtime when the unit is selected, we can `Assign<ecs_builtins::EcsTrackable>(entityId)` and be safe that the EntityId will be valid. When we deselect the unit, we can `Remove<ecs_builtins::EcsTrackable>(entityId)` to remove our sparseToDense entry internally.
+For instance, when selecting a unit, it's required that we keep track of the same entity. So, at runtime when the unit is selected, we can `Assign<ecs_builtins::EcsTrackable>(entityId)` and be safe that the EntityId will be valid. When we deselect the unit, we can `Remove<ecs_builtins::EcsTrackable>(entityId)` to remove the sparseToDense entry internally.
 
 ## Storage
 The Ecs only uses 1 dense entity vector. Which means that every entity will take up the space of all the components that can possibly fit on the entity.
@@ -99,5 +101,5 @@ The reason for this is that we use the last 8 bits of the EntityId for keeping a
 ### Maximum components
 At this time, the componentBitsets are hard coded as uint16_t. This means that we cannot store more than 16 component types. Although this can be easily changed once we reach the limit.
 
-### Duplicate components
-At this time, we have no use for multiple components per entity, so no thought has gone into the implementation to return multiple components of the same type (It would most likely give you the same component back twice).
+### Duplicate component types
+At this time, we have no use for multiple of the same components per entity, so no thought has gone into the implementation to return multiple components of the same type (It would most likely give you the same component back twice).
