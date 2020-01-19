@@ -522,10 +522,10 @@ using PFT2 = int (*)(T);   // OK
 
 ### Namespaces
 
-We are only using one global namespace.
+We are only using the global namespace `eyos`
 
 ```cpp
-namespace cof{
+namespace eyos{
     [...]
 }
 ```
