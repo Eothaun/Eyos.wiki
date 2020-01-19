@@ -522,7 +522,7 @@ using PFT2 = int (*)(T);   // OK
 
 ### Namespaces
 
-We are only using the global namespace `eyos`
+We are only using the global namespace `eyos`. Besides this we are using one level lower namespaces which are expressive and descriptive to the part they are including.
 
 ```cpp
 namespace eyos{
