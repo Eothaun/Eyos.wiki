@@ -103,3 +103,58 @@ At this time, the componentBitsets are hard coded as uint16_t. This means that w
 
 ### Duplicate component types
 At this time, we have no use for multiple of the same components per entity, so no thought has gone into the implementation to return multiple components of the same type (It would most likely give you the same component back twice).
+
+# Systems
+## Design
+It should be a multithreaded system
+
+## Usage
+```cpp
+template<typename... Ts>
+struct ComponentQuery {
+    std::tuple<std::vector<Ts>...> componentArrays;
+    
+    auto begin();
+    auto end();
+};
+
+class SystemScheduler{
+    //TODO: Write out the public API
+};
+```
+
+## Example code
+```cpp
+class MovementSystem : eyos::System<MovementSystem> {
+    using Super = eyos::System<MovementSystem>;
+public:
+    // We want to get a mutable ref to position, a readonly ref to velocity, and a copy of the health component.
+    using Query = eyos::Components<Position3D, const Velocity&, Health>;
+    using Dependencies = eyos::Types<>;
+
+    void Init(World& world);
+    void Update(Super::SystemComponentQuery& query);
+    void Shutdown();
+
+private:
+    World* world;
+};
+
+void MovementSystem::Update(Super::SystemComponentQuery& query) {
+    for(auto entityProxy : query) {
+         auto&&[pos, vel, health] = entityProxy;
+         
+         if(health.health > 0)
+             pos += vel * world->time.GetDeltaTime();
+    }
+}
+
+// main() ...
+World world{};
+SystemScheduler scheduler{};
+scheduler.AddSystem(MovementSystem {});
+
+while(true) {
+    scheduler.Update(world);
+}
+```
