@@ -158,3 +158,117 @@ while (run) {
         eventHandler.Poll(client);
 }
 ```
+
+### `net::Peer`
+The peer class wraps around the `ENetPeer` struct and encapsulates its functionality, mainly. In can be constructed as following:
+
+```cpp
+class Peer{
+public:
+ Peer(ENetPeer*);
+//...
+}
+```
+
+It contains four important member functions:
+
+```cpp
+    net::Address Address();
+    template <typename Data_>
+    std::optional<Data_> Data();
+    template <typename Data>
+    void SetData(Data data);
+    bool IsConnected();
+```
+The class is friend with two globally accessible free function:
+
+```cpp
+    bool SendPacket(const Peer& peer, Packet&& packet);
+    void Broadcast(const Host& host, Packet&& packet, std::uint8_t channelID);
+```
+There functionality is equal to their equavilvanet in `ENet`: the `SendPacket()` sends a packet to the peer itself and the `Broadcast()` to **all peers** connected to a host.
+
+**Note:** see the `Packet` class for more information about the packet.
+
+### `net::Packet`
+
+This class wraps around the `ENet` `Packet` struct. 
+
+```cpp
+class  Packet {
+public:
+    Packet(ENetPacket* packet);
+//...
+}
+```
+
+It comes with the following member functions:
+
+```cpp
+    void Destroy(); // IMPORTANT: Should only be called if this packet has NOT been send!
+    template <typename PacketHeaderType>
+    PacketHeaderType Type(); // recive the command Enum it has been send with. This function will assert if the PacketHeaderType is NOT an ENUM class!
+```
+
+The class is a friend with the following free functions:
+```cpp
+    template <typename Data>
+    Packet&& AppendToPacket(Packet&& packet, const Data&, std::size_t length);
+    template <typename Data>
+    Packet&& AppendToPacket(Packet&& packet, Data&&, std::size_t length);
+    bool SendPacket(const Peer&, Packet&& packet);
+    void Broadcast(const Host& peer, Packet&& packet, std::uint8_t channelID);
+```
+
+### `net::NetEventHandler `
+
+This is the event handler for network events. `ENet` handles in its core three events: `Connected`, `Disconnected` and `Receive`. The event handler will invoke provided callbacks on those events.
+
+**Example:**
+```cpp
+    auto eventHandler{ net::NetEventHandler{} };
+    auto callback = [](net::Peer&& who, [[maybe_unused]] std::uint32_t eventData)->void {
+        std::cout << "Connected Lambda\n";
+    };
+    eventHandler.AddCallback(client, net::NetEvents::Connect,&lobbyServer,&Lobbies::OnConnect);
+    eventHandler.AddCallback(client, net::NetEvents::Connect, std::function<void(net::Peer && who, [[maybe_unused]] std::uint32_t eventData)>{callback });
+    eventHandler.AddCallback(client, net::NetEvents::Connect, &OnConnect);
+    eventHandler.AddCallback(client, net::NetEvents::Disconnect,&OnDisconnect);
+    eventHandler.AddCallback(client, net::NetEvents::Receive, &OnReceive);
+    bool run{ true };
+    while (run) {
+            //updates the client:
+            eventHandler.Poll(client);
+    }
+```
+
+Class symbiosis 
+```cpp
+class NetEventHandler {
+    public:
+        NetEventHandler() = default;
+        ~NetEventHandler() = default;
+    private:
+        using PacketCallback = void(net::Packet && packet, [[maybe_unused]] std::uint32_t eventData);
+        using PacketCallback_ = void(*)(net::Packet && packet, [[maybe_unused]] std::uint32_t eventData);
+        using ConnectCallback = void(net::Peer && who, [[maybe_unused]] std::uint32_t eventData);
+        using ConnectCallback_ = void(*)(net::Peer && who, [[maybe_unused]] std::uint32_t eventData);
+        template <typename Member>
+        using MemberPacketCallback = void (Member::*)(net::Packet && packet, [[maybe_unused]] std::uint32_t eventData);
+        template <typename Member>
+        using MemberConnectCallback = void (Member::*)(net::Peer && who, [[maybe_unused]] std::uint32_t eventData);
+    public:
+        template <typename CallbackType>
+        bool AddCallback(const Host_ptr& host, net::NetEvents netEvent, std::function<CallbackType>&& callback);
+        template <typename This, typename CallbackType>
+        bool AddCallback(const net::Host_ptr& host, net::NetEvents netEvent, This* this_ptr, CallbackType&& callback);
+        template <typename CallbackType>
+        bool AddCallback(const net::Host_ptr& host, net::NetEvents netEvent, CallbackType&& callback);
+        template <typename CallbackType>
+        bool AddCallback(const Host& host, NetEvents netEvent, CallbackType&& callback);
+        template <typename This, typename CallbackType>
+        bool AddCallback(const net::Host& host, net::NetEvents netEvent, This* this_ptr, CallbackType&& callback);
+        void Poll(const net::Host& host, std::uint32_t timeout = 5000);
+        void Poll(const net::Host_ptr& host, std::uint32_t timeout = 5000);
+}
+```
