@@ -125,36 +125,43 @@ class SystemScheduler{
 
 ## Example code
 ```cpp
-class MovementSystem : eyos::System<MovementSystem> {
-    using Super = eyos::System<MovementSystem>;
-public:
-    // We want to get a mutable ref to position, a readonly ref to velocity, and a copy of the health component.
-    using Query = eyos::Components<Position3D, const Velocity&, Health>;
-    using Dependencies = eyos::Types<>;
+namespace eyos{
+    template<>
+    struct SystemThings<class MovementSystem> {
+        // We want to get a mutable ref to position, a readonly ref to velocity, and a copy of the health component.
+        using Query = Types<Position3D, const Velocity&, Health>;
+        using Dependencies = Types<>;
+    }
 
-    void Init(World& world);
-    void Update(Super::SystemComponentQuery& query);
-    void Shutdown();
+    class MovementSystem : eyos::System<MovementSystem> {
+        using Super = eyos::System<MovementSystem>;
 
-private:
-    World* world;
-};
+    public:
+        void Init(World& world) override;
+        void Update(Super::SystemComponentQuery& query);
+        void Shutdown() override;
 
-void MovementSystem::Update(Super::SystemComponentQuery& query) {
-    for(auto entityProxy : query) {
-         auto&&[pos, vel, health] = entityProxy;
-         
-         if(health.health > 0)
-             pos += vel * world->time.GetDeltaTime();
+    private:
+        World* world;
+    };
+
+    void MovementSystem::Update(Super::SystemComponentQuery& query) {
+        for(auto entityProxy : query) {
+             auto&&[pos, vel, health] = entityProxy;
+             
+             if(health.health > 0)
+                 pos += vel * world->time.GetDeltaTime();
+        }
     }
 }
 
-// main() ...
-World world{};
-SystemScheduler scheduler{};
-scheduler.AddSystem(MovementSystem {});
+int main() {
+    eyos::World world{};
+    eyos::SystemScheduler scheduler{};
+    scheduler.AddSystem(eyos::MovementSystem {});
 
-while(true) {
-    scheduler.Update(world);
+    while(true) {
+        scheduler.Update(world);
+    }
 }
 ```
