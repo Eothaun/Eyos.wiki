@@ -14,8 +14,10 @@ The following image will illustrate the kind of graphics/visualization we are st
 
 ## Game Design Concept
 
-This project has a clear technical focus therefore we decided to keep the game mechanics as simple as possible. In its core, the game is about collecting one resource and producing three types of units that equal each other out (rock paper scissors approach) in a special building/base. Resources that will be gathered on the map can be also produced via buildings in the base. Buildings can only be build uppon resource fields or on building fields in the.
-The image will illustrate such a base which can be found in Lord Of The Rings-Battle For Middle Earth 
+~This project has a clear technical focus therefore we decided to keep the game mechanics as simple as possible. In its core, the game is about collecting one resource and producing three types of units that equal each other out (rock paper scissors approach) in a special building/base. Resources that will be gathered on the map can be also produced via buildings in the base. Buildings can only be build upon resource fields or on building fields in the.
+The image will illustrate such a base which can be found in Lord Of The Rings-Battle For Middle Earth~
+
+This project has a clear technical focus therefore we decided to keep the game mechanics as simple as possible. In its core, the game is about defending the base on a procedural generated map. The base is always in the middle area. Enemies spawn in waves, randomly at the sides of the map and can be killed by towers. Towers are build with the only resource necessary being time. Once the enemies get to the main tower they will damage the tower.
 
 ![](https://media.moddb.com/cache/images/mods/1/11/10679/thumb_620x2000/sshot0008_1387295964.jpg)
 
