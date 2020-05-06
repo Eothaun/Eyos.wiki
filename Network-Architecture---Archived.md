@@ -1,3 +1,5 @@
+# Not applicable anymore due to project realignment
+
 # UDP Library
 
 The Eyos Networkwork Architecture is built around the small C Reliable UDP networking library [ENet](http://enet.bespin.org/). The main reason for this is that it guarantees package delivery and has a very easy to use interface. Besides this, it is easy to wrap around and extensible and cross-platform.
