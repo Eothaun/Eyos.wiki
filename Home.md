@@ -3,7 +3,7 @@ The goal for Eyos is to create a technical challenge for us, thus we can learn a
 
 - The game shall handle up to 1. million units on screen, controlled by players.
 - The game shall utilize the cores of the CPU as optimal as possible.
-- The game shall be fully network syncronized
+- ~The game shall be fully network syncronized~
 - The generation of maps is procedural based on the parameter.
 
 We chose as inspiration Supreme Commander, due to our technical focus we decided to create the prototype of the game with a 2.5D view.
@@ -26,8 +26,8 @@ The world will have some limitations such as water and mountains.
 ## Team
 
 - [Maiko Steeman](https://maikosteeman.dev/) Production, Engine Core Architecture & Graphics Programming
-- [Marjolein Kaal](http://www.marjoleinkaal.com/) AI,Level Generation & Gameplay Systems
-- [Simon Renger](https://simonrenger.com/) Network Architecture, Engine Architecture & QA Engineer 
+- [Marjolein Kaal](http://www.marjoleinkaal.com/) AI,Level Generation & Game play Systems
+- [Simon Renger](https://simonrenger.com/) ~Network Architecture~, Engine Architecture & QA Engineer 
 - [Hannes Vernooij](https://www.hannesvernooij.com/) Gameplay Systems & Graphics Programming
 
 Supervisor and special thanks go to [Bojan Endrovski](https://www.linkedin.com/in/bojanendrovski/)
